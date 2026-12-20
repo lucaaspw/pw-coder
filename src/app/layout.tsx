@@ -1,66 +1,35 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Schibsted_Grotesk } from "next/font/google";
+import { site } from "@/data/site";
 import "./globals.css";
 
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-schibsted",
+  display: "swap",
+});
+
+const title = `${site.name} | ${site.role}`;
+
 export const metadata: Metadata = {
-  title: "Lucas Gonçalves | Desenvolvedor Full Stack",
-  description:
-    "Desenvolvedor Full Stack especializado em React, Next.js, TypeScript e .NET. Criação de aplicações web e mobile modernas.",
-  keywords: [
-    "desenvolvedor",
-    "full stack",
-    "react",
-    "next.js",
-    "typescript",
-    "desenvolvimento web",
-    "aplicações mobile",
-  ],
-  authors: [{ name: "Lucas Gonçalves" }],
-  creator: "Lucas Gonçalves",
-  publisher: "Lucas Gonçalves",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL("https://lucasgoncalves.dev"),
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.description,
+  icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
   openGraph: {
-    title: "Lucas Gonçalves | Desenvolvedor Full Stack",
-    description:
-      "Desenvolvedor Full Stack especializado em React, Next.js, TypeScript e .NET.",
-    url: "https://lucasgoncalves.dev",
-    siteName: "Lucas Gonçalves",
-    images: [
-      {
-        url: "/og-image.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Lucas Gonçalves - Desenvolvedor Full Stack",
-      },
-    ],
+    title,
+    description: site.description,
+    siteName: site.name,
     locale: "pt_BR",
     type: "website",
+    images: "/opengraph-image.png",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Lucas Gonçalves | Desenvolvedor Full Stack",
-    description:
-      "Desenvolvedor Full Stack especializado em React, Next.js, TypeScript e .NET.",
-    images: ["/og-image.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  verification: {
-    google: "your-google-verification-code",
-  },
+  twitter: { card: "summary_large_image" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#08090f",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -69,17 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR">
-      <head>
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#2563eb" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="robots" content="index, follow" />
-        <meta name="googlebot" content="index, follow" />
-      </head>
-      <body className="antialiased">{children}</body>
+    <html lang="pt-BR" className={schibsted.variable}>
+      <body className="font-sans antialiased">{children}</body>
     </html>
   );
 }

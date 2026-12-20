@@ -1,30 +1,312 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --night: #08090f;
+  --panel: #10131c;
+  --bar: #1b1f2c;
+  --ink: #f1f3f8;
+  --muted: #9da5b8;
+  --line: rgb(255 255 255 / 0.11);
+  /* Cor do projeto aberto; o Browser.tsx troca este valor */
+  --glow: #58a6f5;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+/* O currículo impresso é claro e cabe em uma folha A4 */
+@media print {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: light;
+    --night: #ffffff;
+    --ink: #14171f;
+    --muted: #4b5162;
+  }
+
+  @page {
+    size: A4;
+    margin: 12mm 16mm;
   }
 }
 
-* {
-  scroll-behavior: smooth;
+@theme inline {
+  --color-night: var(--night);
+  --color-panel: var(--panel);
+  --color-bar: var(--bar);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--night);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background: var(--glow);
+    color: #08090f;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .heading {
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--muted);
+    text-underline-offset: 0.25em;
+  }
+
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .button-main,
+  .button-quiet,
+  .button-small {
+    display: inline-block;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 500;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+
+  .button-main,
+  .button-quiet {
+    padding: 0.7rem 1.15rem;
+  }
+
+  .button-main {
+    background: var(--ink);
+    color: #08090f;
+  }
+
+  .button-main:hover {
+    background: #ffffff;
+  }
+
+  .button-quiet,
+  .button-small {
+    border-color: rgb(255 255 255 / 0.2);
+    background: rgb(16 19 28 / 0.7);
+  }
+
+  .button-quiet:hover,
+  .button-small:hover {
+    border-color: rgb(255 255 255 / 0.45);
+  }
+
+  .button-small {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Céu e cidade */
+  .night-sky {
+    position: absolute;
+    inset: -30rem 0 auto;
+    height: calc(30rem + 450px);
+    mask-image: linear-gradient(
+      transparent,
+      rgb(0 0 0 / 0.5) 45%,
+      #000 72%,
+      #000 88%,
+      transparent
+    );
+  }
+
+  .night-sky::before,
+  .night-sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .night-sky::before {
+    background: linear-gradient(#0d1122 20%, #232b50);
+  }
+
+  .night-sky::after {
+    background: var(--glow);
+    opacity: 0.8;
+    mask-image: radial-gradient(
+      ellipse 62% 48% at 50% 88%,
+      #000,
+      rgb(0 0 0 / 0.38) 55%,
+      transparent
+    );
+    transition: background-color 0.8s;
+  }
+
+  .far {
+    fill: color-mix(in srgb, var(--glow) 16%, #141930);
+    transition: fill 0.8s;
+  }
+
+  .lit {
+    fill: none;
+    stroke: var(--glow);
+    stroke-width: 4;
+    opacity: 0.85;
+    transition: stroke 0.45s;
+  }
+
+  .lit-neutral {
+    stroke: #ffe3b3;
+    opacity: 0.6;
+  }
+
+  .cable {
+    fill: none;
+    stroke: var(--glow);
+    stroke-width: 1.2;
+    opacity: 0.6;
+    transition: stroke 0.45s;
+  }
+
+  .beacon {
+    fill: #ff5a4d;
+  }
+
+  .browser {
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.65);
+  }
+
+  /* Cartões de projeto */
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 32rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+      radial-gradient(
+        ellipse 95% 75% at 50% 105%,
+        color-mix(in srgb, var(--card) 62%, transparent),
+        transparent
+      ),
+      var(--panel);
+    background-origin: border-box;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover {
+    border-color: color-mix(in srgb, var(--card) 60%, transparent);
+  }
+
+  .card-media {
+    flex: 1 0 0;
+    min-height: 0;
+    margin-top: 0.75rem;
+  }
+
+  /* Nos cartões largos, texto de um lado e tela do outro */
+  @media (min-width: 1024px) {
+    .card-wide {
+      flex-direction: row;
+      background:
+        radial-gradient(
+          ellipse 75% 100% at 85% 100%,
+          color-mix(in srgb, var(--card) 62%, transparent),
+          transparent
+        ),
+        var(--panel);
+      background-origin: border-box;
+    }
+
+    .card-wide > :first-child {
+      width: 19.5rem;
+      flex-shrink: 0;
+    }
+
+    .card-wide > .card-media {
+      margin-top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .page-in {
+      animation: page-in 0.35s ease-out;
+    }
+
+    .beacon {
+      animation: beacon 2.4s ease-in-out infinite;
+    }
+
+    .card-media {
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .card:hover .card-media {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes beacon {
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  /* Setas entre as etapas do estudo de caso */
+  .flow-arrow::after {
+    content: "";
+    position: absolute;
+    left: 1.25rem;
+    bottom: -0.75rem;
+    width: 2px;
+    height: 0.75rem;
+    background: var(--glow);
+  }
+
+  @media (min-width: 768px) {
+    .flow-arrow::after {
+      left: auto;
+      right: -0.75rem;
+      top: 50%;
+      bottom: auto;
+      width: 0.75rem;
+      height: 2px;
+    }
+  }
 }
