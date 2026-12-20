@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Browser from "@/components/Browser";
 import Shell from "@/components/Shell";
 import { cases } from "@/data/cases";
+import { evento } from "@/data/eventos";
 import { isLive, projects } from "@/data/projects";
 import { whatsappHref } from "@/data/site";
 
@@ -94,6 +95,7 @@ export default async function CasePage({ params }: Props) {
                   <a
                     key={p.id}
                     href={p.href}
+                    {...evento("Abrir site", { projeto: p.name })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="link"
@@ -249,6 +251,7 @@ export default async function CasePage({ params }: Props) {
           <div className="flex flex-wrap gap-3">
             <a
               href={whatsappHref}
+              {...evento("WhatsApp", { local: `caso ${item.name}` })}
               target="_blank"
               rel="noopener noreferrer"
               className="button-main"

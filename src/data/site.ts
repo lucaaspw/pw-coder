@@ -11,6 +11,8 @@ export const site = {
   // Vazio, o e-mail não aparece no site nem no PDF.
   email: "",
   whatsapp: "+55 (11) 94202-1791",
+  // Código do site no Umami (Settings > Websites). Vazio, nenhum acesso é medido.
+  umamiId: "be026f78-df32-4042-81f0-a398803b7329",
   github: "https://github.com/lucaaspw",
   linkedin: "https://www.linkedin.com/in/dev-lucas-goncalves/",
 };

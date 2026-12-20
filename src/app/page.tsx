@@ -5,6 +5,7 @@ import PageWeight from "@/components/PageWeight";
 import PrintButton from "@/components/PrintButton";
 import PrintResume from "@/components/PrintResume";
 import { Header } from "@/components/Shell";
+import { evento } from "@/data/eventos";
 import { projects, type Project } from "@/data/projects";
 import { caseHref } from "@/data/cases";
 import { education, experience, site, skills, whatsappHref } from "@/data/site";
@@ -87,6 +88,7 @@ function Card({
                 <li key={item.id}>
                   <a
                     href={item.href}
+                    {...evento("Abrir site", { projeto: item.name })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="link"
@@ -100,6 +102,7 @@ function Card({
           ) : items[0].href ? (
             <a
               href={items[0].href}
+              {...evento("Abrir site", { projeto: items[0].name })}
               target="_blank"
               rel="noopener noreferrer"
               className="button-small"
@@ -178,6 +181,7 @@ export default function Home() {
                   <div className="flex flex-wrap gap-3">
                     <a
                       href={whatsappHref}
+                      {...evento("WhatsApp", { local: "topo" })}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="button-main"
@@ -297,6 +301,7 @@ export default function Home() {
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a
                   href={whatsappHref}
+                  {...evento("WhatsApp", { local: "contato" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="button-main"
@@ -304,14 +309,14 @@ export default function Home() {
                   WhatsApp {site.whatsapp.replace("+55 ", "")}
                 </a>
                 {site.email && (
-                  <a href={`mailto:${site.email}`} className="button-quiet">
+                  <a href={`mailto:${site.email}`} {...evento("E-mail")} className="button-quiet">
                     {site.email}
                   </a>
                 )}
-                <a href={site.linkedin} className="button-quiet">
+                <a href={site.linkedin} {...evento("LinkedIn")} className="button-quiet">
                   LinkedIn
                 </a>
-                <a href={site.github} className="button-quiet">
+                <a href={site.github} {...evento("GitHub")} className="button-quiet">
                   GitHub
                 </a>
               </div>

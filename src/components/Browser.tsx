@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { evento } from "@/data/eventos";
 import { liveProjects, type LiveProject } from "@/data/projects";
 
 const preload = (id: string) => {
@@ -68,6 +69,7 @@ export default function Browser({
             aria-controls="projeto-aberto"
             tabIndex={index === active ? 0 : -1}
             onClick={() => open(index)}
+            {...evento("Aba de projeto", { projeto: item.name })}
             onPointerEnter={() => preload(item.id)}
             className="flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-t-lg px-3 text-sm whitespace-nowrap text-muted hover:text-ink focus-visible:-outline-offset-2 aria-selected:bg-bar aria-selected:text-ink sm:flex-1 sm:justify-center"
           >
@@ -91,6 +93,7 @@ export default function Browser({
           </p>
           <a
             href={project.href}
+            {...evento("Abrir site", { projeto: project.name })}
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 rounded-md border border-white/15 px-3 py-2 text-sm font-medium hover:bg-white/10"
